@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0F0F10">
+
+  <!-- META -->
+  <title>Empréstimo com Bitcoin — Hackeie o Sistema Financeiro | Elídio Segundo</title>
+  <meta name="description" content="Aprenda a usar seu Bitcoin como colateral para gastar sem vender. O curso definitivo de empréstimo com BTC, por Elídio Segundo.">
+  <meta property="og:title" content="Empréstimo com Bitcoin — Hackeie o Sistema Financeiro">
+  <meta property="og:description" content="Use seu BTC como garantia e viva de empréstimo barato. 100% de quem vendeu Bitcoin se arrependeu.">
+  <meta property="og:image" content="assets/og-image.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- ============================================================
+       META PIXEL (Facebook/Instagram Ads)
+       ID do pixel: 2113563322778476
+       Dispara PageView automaticamente no carregamento da página.
+       ============================================================ -->
+  <!-- META_PIXEL_START -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2113563322778476');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=2113563322778476&ev=PageView&noscript=1"/></noscript>
+  <!-- META_PIXEL_END -->
+
+  <!-- ============================================================
+       PLATAFORMA DE TRACKING — Hermes AI (Hotmart)
+       ============================================================ -->
+  <!-- TRACKING_PLATFORM_START -->
+  <script src="https://hermesai-sigma.vercel.app/t/hermes.js" data-hermes-id="2" data-platform="hotmart" async></script>
+  <!-- TRACKING_PLATFORM_END -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- Reset mínimo --- */
+    *,*::before,*::after{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+    body{margin:0;font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    img{max-width:100%;height:auto;display:block}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+    h1,h2,h3,h4{font-family:'Space Grotesk','Inter',sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0 0 .6em}
+    p{margin:0 0 1em}
+    p:last-child{margin-bottom:0}
+
+    /* --- Tokens de cor (paleta da referência: dark + laranja) --- */
+    :root{
+      --bg:#191C1F;
+      --bg-alt:#111418;
+      --bg-soft:#21252A;
+      --bg-card:#1E2227;
+      --bg-light:#F5F3EF;
+      --ink:#FFFFFF;
+      --ink-soft:#C7CBD0;
+      --ink-mute:#8A8F97;
+      --ink-dark:#0B0D10;
+      --accent:#F97316;
+      --accent-2:#EF4E23;
+      --accent-soft:rgba(249,115,22,.12);
+      --line:rgba(255,255,255,.08);
+      --line-strong:rgba(255,255,255,.14);
+      --shadow-sm:0 2px 8px rgba(0,0,0,.3);
+      --shadow-md:0 18px 40px -12px rgba(0,0,0,.5);
+      --shadow-accent:0 14px 34px -10px rgba(249,115,22,.55);
+      --radius:16px;
+      --radius-lg:24px;
+    }
+
+    /* --- Layout helpers --- */
+    .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+    section{padding:clamp(4rem,9vw,7rem) 0}
+    .eyebrow{display:inline-flex;align-items:center;gap:.5em;font-size:.8rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem}
+    .eyebrow::before{content:"";width:28px;height:2px;background:var(--accent)}
+    h1{font-size:clamp(2.2rem,6vw,4.4rem);font-weight:700}
+    h2{font-size:clamp(1.7rem,4.2vw,3rem);font-weight:700}
+    h3{font-size:clamp(1.2rem,2.4vw,1.5rem);font-weight:600}
+    .lead{font-size:clamp(1.05rem,1.8vw,1.25rem);color:var(--ink-soft);max-width:60ch}
+
+    /* --- Botões --- */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;padding:1.05em 2em;border-radius:999px;font-weight:700;font-size:1rem;letter-spacing:.02em;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;white-space:nowrap;text-align:center}
+    .btn-primary{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-2) 100%);color:#fff;box-shadow:var(--shadow-accent)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 40px -10px rgba(242,107,26,.7)}
+    .btn-primary:active{transform:translateY(0)}
+    .btn-lg{padding:1.2em 2.4em;font-size:1.08rem}
+    .btn-block{display:flex;width:100%}
+    .btn svg{width:18px;height:18px}
+
+    /* --- Topbar --- */
+    .topbar{position:sticky;top:0;z-index:40;background:rgba(25,28,31,.82);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--line)}
+    .topbar-inner{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0;gap:1rem}
+    .brand{display:flex;align-items:center;gap:.55rem;font-family:'Space Grotesk';font-weight:700;letter-spacing:-.01em}
+    .brand-dot{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;font-weight:700;font-family:'Space Grotesk';font-size:1rem}
+    .topbar .btn{padding:.65em 1.2em;font-size:.88rem}
+    @media(max-width:520px){.topbar .btn{display:none}}
+
+    /* --- Hero --- */
+    .hero{padding:clamp(3rem,7vw,6rem) 0 clamp(2rem,5vw,4rem);background:
+      radial-gradient(1100px 520px at 85% -10%,rgba(249,115,22,.18),transparent 60%),
+      radial-gradient(800px 400px at -10% 20%,rgba(239,78,35,.12),transparent 60%),
+      var(--bg)}
+    .hero-inner{text-align:center;max-width:880px;margin:0 auto}
+    .hero h1 span{color:var(--accent)}
+    .hero p.lead{margin:1.2rem auto 2rem;font-size:clamp(1.05rem,1.9vw,1.35rem)}
+    .hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.2rem;margin-top:1.6rem;color:var(--ink-soft);font-size:.9rem}
+    .hero-meta span{display:inline-flex;align-items:center;gap:.4em}
+    .hero-meta svg{color:var(--accent)}
+
+    /* --- VSL --- */
+    .vsl-wrap{max-width:980px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+    .vsl{position:relative;background:#05070a;border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 40px 90px -20px rgba(0,0,0,.6),0 0 0 1px rgba(249,115,22,.18) inset,0 0 0 6px rgba(249,115,22,.08)}
+    .vsl vturb-smartplayer{display:block;width:100%}
+    .vsl-wrap .vsl-cta{margin-top:1.6rem;text-align:center}
+
+    /* --- Faixas de ênfase --- */
+    .strip-dark{background:var(--bg-alt);color:#f5f3ee;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+    .strip-dark::before{content:"";position:absolute;inset:0;background:
+      radial-gradient(900px 500px at 50% 50%,rgba(249,115,22,.22),transparent 65%),
+      radial-gradient(600px 300px at 80% 20%,rgba(239,78,35,.12),transparent 70%);
+      pointer-events:none;animation:glow-pulse 4.5s ease-in-out infinite}
+    @keyframes glow-pulse{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+    @media(prefers-reduced-motion:reduce){.strip-dark::before{animation:none;opacity:.85}}
+    .strip-dark .wrap{position:relative}
+    .strip-dark h2,.strip-dark h3{color:#fff}
+    .strip-dark .mega{font-family:'Space Grotesk';font-weight:700;font-size:clamp(1.3rem,3.2vw,2.2rem);line-height:1.2;max-width:24ch;margin:0 auto;letter-spacing:-.01em;color:#fff}
+
+    /* --- Hero-strip (faixa de ênfase COM número gigante) --- */
+    .hero-strip{text-align:center}
+    .hero-strip .pct{font-family:'Space Grotesk';font-weight:700;font-size:clamp(6rem,16vw,12rem);line-height:.9;letter-spacing:-.04em;background:linear-gradient(180deg,var(--accent) 0%,var(--accent-2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;position:relative;text-shadow:none;filter:drop-shadow(0 0 60px rgba(249,115,22,.45));opacity:0;transform:translateY(20px) scale(.9);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+    .hero-strip.in .pct{opacity:1;transform:translateY(0) scale(1)}
+    .hero-strip .pct::after{content:"%";margin-left:.03em}
+    .hero-strip .caption{font-family:'Space Grotesk';font-weight:700;font-size:clamp(1.3rem,3vw,2.2rem);line-height:1.25;max-width:22ch;margin:1rem auto 0;color:#fff;letter-spacing:-.01em;opacity:0;transform:translateY(12px);transition:opacity .8s ease .15s,transform .8s ease .15s}
+    .hero-strip.in .caption{opacity:1;transform:translateY(0)}
+    .hero-strip .caption em{font-style:normal;color:var(--accent)}
+    .hero-strip .sub{margin-top:1.4rem;color:var(--ink-soft);max-width:58ch;margin-left:auto;margin-right:auto;opacity:0;transform:translateY(12px);transition:opacity .8s ease .3s,transform .8s ease .3s}
+    .hero-strip.in .sub{opacity:1;transform:translateY(0)}
+    .strip-dark .mega em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .strip-dark .sub{margin-top:1rem;color:var(--ink-soft);max-width:58ch;margin-left:auto;margin-right:auto}
+
+    /* --- Seção com duas colunas (Manhattan) --- */
+    .split{display:grid;grid-template-columns:1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+    @media(min-width:900px){.split{grid-template-columns:1.05fr .95fr}.split.reverse{direction:rtl}.split.reverse > *{direction:ltr}}
+    .img-frame{position:relative;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/3;background:var(--bg-soft);box-shadow:var(--shadow-md);border:1px solid var(--line)}
+    .img-frame img{width:100%;height:100%;object-fit:cover}
+    .img-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45) 100%);pointer-events:none}
+    .img-caption{position:absolute;left:1.2rem;bottom:1rem;color:#fff;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;z-index:2}
+    .punch{font-family:'Space Grotesk';font-size:clamp(1.05rem,1.8vw,1.25rem);font-weight:600;color:#fff;padding:1rem 1.2rem;border-left:3px solid var(--accent);background:var(--bg-soft);border-radius:0 12px 12px 0;margin-top:1.5rem}
+
+    /* --- Steps numerados (4 passos) --- */
+    .steps{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:2.5rem}
+    @media(min-width:720px){.steps{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:1080px){.steps{grid-template-columns:repeat(4,1fr)}}
+    .step{position:relative;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.4rem;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
+    .step:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:rgba(249,115,22,.45)}
+    .step .num{position:absolute;top:.4rem;right:.8rem;font-family:'Space Grotesk';font-weight:700;font-size:3.6rem;color:rgba(249,115,22,.18);line-height:1;pointer-events:none}
+    .step h4{font-family:'Space Grotesk';font-size:1.05rem;margin:0 0 .4rem;font-weight:700;color:#fff}
+    .step p{font-size:.95rem;color:var(--ink-soft);margin:0}
+    .step.highlight{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-2) 100%);color:#fff;border-color:transparent;box-shadow:var(--shadow-accent)}
+    .step.highlight h4{color:#fff}
+    .step.highlight p{color:rgba(255,255,255,.92)}
+    .step.highlight .num{color:rgba(255,255,255,.18)}
+
+    .callout{margin-top:2.2rem;padding:1.6rem 1.8rem;background:linear-gradient(135deg,var(--accent) 0%,var(--accent-2) 100%);color:#fff;border-radius:var(--radius-lg);font-family:'Space Grotesk';font-weight:700;font-size:clamp(1.05rem,2vw,1.35rem);text-align:center;line-height:1.3;box-shadow:var(--shadow-accent)}
+
+    /* --- Grid de atributos/benefícios --- */
+    .grid-4{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:2.5rem}
+    @media(min-width:640px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:1040px){.grid-4{grid-template-columns:repeat(4,1fr)}}
+    .feature{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.3rem;transition:transform .2s,box-shadow .2s,border-color .2s}
+    .feature:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:rgba(249,115,22,.35)}
+    .feature .icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(249,115,22,.18),rgba(239,78,35,.18));display:grid;place-items:center;color:var(--accent);margin-bottom:1rem}
+    .feature .icon svg{width:22px;height:22px}
+    .feature h4{font-family:'Space Grotesk';margin:0 0 .3rem;font-size:1rem;font-weight:700;color:#fff}
+    .feature p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+
+    /* --- 3 estratégias --- */
+    .strats{display:grid;grid-template-columns:1fr;gap:1.2rem;margin-top:2.5rem}
+    @media(min-width:900px){.strats{grid-template-columns:repeat(3,1fr)}}
+    .strat{position:relative;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:2rem 1.7rem;transition:transform .25s,box-shadow .25s,border-color .25s;display:flex;flex-direction:column}
+    .strat:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:rgba(249,115,22,.45)}
+    .strat .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding:.35em .8em;border-radius:999px;background:var(--accent-soft);margin-bottom:1rem;align-self:flex-start}
+    .strat h3{font-family:'Space Grotesk';font-size:1.25rem;margin-bottom:.8rem;color:#fff}
+    .strat p{color:var(--ink-soft);font-size:.95rem}
+    .strat.featured{background:linear-gradient(160deg,var(--accent) 0%,var(--accent-2) 100%);color:#fff;border-color:transparent;box-shadow:var(--shadow-accent)}
+    .strat.featured p{color:rgba(255,255,255,.92)}
+    .strat.featured .tag{background:rgba(255,255,255,.2);color:#fff}
+
+    /* --- Módulos do curso --- */
+    .modules{margin-top:2.5rem;display:grid;grid-template-columns:1fr;gap:.8rem}
+    .module{display:flex;gap:1.2rem;align-items:flex-start;padding:1.3rem 1.4rem;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);transition:border-color .2s,box-shadow .2s,transform .2s}
+    .module:hover{border-color:rgba(249,115,22,.45);box-shadow:var(--shadow-sm);transform:translateX(4px)}
+    .module .n{flex:0 0 auto;width:44px;height:44px;border-radius:12px;background:#fff;color:var(--ink-dark);display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:1rem}
+    .module h4{font-family:'Space Grotesk';font-size:1.05rem;margin:0 0 .25rem;font-weight:700;color:#fff}
+    .module p{margin:0;color:var(--ink-soft);font-size:.95rem}
+    .module.bonus{background:linear-gradient(135deg,rgba(249,115,22,.15),rgba(239,78,35,.1));border-color:rgba(249,115,22,.4)}
+    .module.bonus .n{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff}
+    .bonus-tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.25rem}
+
+    /* --- Checks (diferenciais) --- */
+    .checks{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:2.5rem}
+    @media(min-width:640px){.checks{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:1040px){.checks{grid-template-columns:repeat(4,1fr)}}
+    .check{display:flex;gap:.9rem;align-items:flex-start;padding:1.3rem;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);transition:border-color .2s,transform .2s}
+    .check:hover{border-color:rgba(249,115,22,.4);transform:translateY(-2px)}
+    .check .cmark{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)}
+    .check .cmark svg{width:16px;height:16px}
+    .check p{margin:0;font-weight:600;font-family:'Space Grotesk';font-size:.98rem;line-height:1.35;color:#fff}
+
+    /* --- Autor --- */
+    .author{background:var(--bg-alt);position:relative;overflow:hidden}
+    .author::before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.12),transparent 65%);top:-200px;right:-150px;pointer-events:none}
+    .author .wrap{position:relative}
+    .author-inner{display:grid;grid-template-columns:1fr;gap:2.5rem;align-items:center}
+    @media(min-width:900px){.author-inner{grid-template-columns:320px 1fr;gap:4rem}}
+    .author-photo{width:min(280px,70vw);aspect-ratio:1;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 30px 60px -10px rgba(0,0,0,.5),0 0 0 6px var(--bg-alt),0 0 0 8px rgba(249,115,22,.5);margin:0 auto}
+    .author-photo img{width:100%;height:100%;object-fit:cover}
+    .author h2{margin-bottom:.8rem;color:#fff}
+    .author p{color:var(--ink-soft)}
+    .author blockquote{margin:1.6rem 0 0;padding:1.4rem 1.6rem;background:var(--bg-card);border-radius:var(--radius);border-left:3px solid var(--accent);font-family:'Space Grotesk';font-size:1.05rem;color:#fff;line-height:1.5}
+    .author .sig{margin-top:1.2rem;font-family:'Space Grotesk';font-weight:700;color:var(--accent)}
+
+    /* --- Garantia --- */
+    .guarantee{text-align:center}
+    .guarantee-badge-img{width:min(220px,60vw);margin:0 auto 1.8rem;display:block;filter:drop-shadow(0 20px 40px rgba(249,115,22,.4))}
+    .guarantee h2{color:#fff}
+    .guarantee p{max-width:60ch;margin:1rem auto 0;color:var(--ink-soft)}
+
+    /* --- Motivacional (Seja Rico) --- */
+    .motiv{text-align:center;background:var(--bg-alt);color:#fff;position:relative;overflow:hidden}
+    .motiv::before,.motiv::after{content:"";position:absolute;width:500px;height:500px;border-radius:50%;filter:blur(120px);opacity:.35;pointer-events:none}
+    .motiv::before{background:var(--accent);top:-200px;left:-100px}
+    .motiv::after{background:var(--accent-2);bottom:-200px;right:-100px}
+    .motiv .wrap{position:relative;z-index:1}
+    .motiv h2{color:#fff;font-size:clamp(2rem,5vw,3.8rem)}
+    .motiv h2 span{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .motiv p{color:var(--ink-soft);max-width:60ch;margin:1.2rem auto 0}
+
+    /* --- Pricing --- */
+    .pricing{background:var(--bg-alt)}
+    .pricing-card{max-width:580px;margin:2.5rem auto 0;background:var(--bg-card);border:2px solid var(--accent);border-radius:var(--radius-lg);padding:clamp(1.8rem,4vw,2.8rem);position:relative;box-shadow:0 40px 80px -20px rgba(249,115,22,.4)}
+    .pricing-ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;padding:.5em 1.2em;border-radius:999px;white-space:nowrap;box-shadow:0 8px 20px -4px rgba(249,115,22,.5)}
+    .price-payment-img{display:block;margin:0 auto 1.2rem;max-width:130px;filter:drop-shadow(0 10px 20px rgba(249,115,22,.3))}
+    .price-row{text-align:center;margin-bottom:1.6rem}
+    .price-old{color:var(--ink-mute);text-decoration:line-through;font-size:1.05rem;margin-bottom:.2rem}
+    .price-now{font-family:'Space Grotesk';font-weight:700;font-size:clamp(2.4rem,6vw,3.6rem);color:#fff;line-height:1;letter-spacing:-.02em}
+    .price-now span{color:var(--accent)}
+    .price-note{color:var(--ink-soft);font-size:.9rem;margin-top:.5rem}
+    .price-list{list-style:none;padding:0;margin:0 0 1.8rem;display:grid;gap:.7rem}
+    .price-list li{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem;color:var(--ink-soft)}
+    .price-list svg{flex:0 0 auto;width:18px;height:18px;color:var(--accent);margin-top:3px}
+    .pricing-card .btn{width:100%}
+    .secure{text-align:center;margin-top:1rem;font-size:.82rem;color:var(--ink-mute);display:flex;align-items:center;justify-content:center;gap:.4em}
+
+    /* --- FAQ --- */
+    .faq{max-width:820px;margin:2.5rem auto 0}
+    .faq details{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:.8rem;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+    .faq details[open]{border-color:rgba(249,115,22,.45);box-shadow:var(--shadow-sm)}
+    .faq summary{list-style:none;padding:1.2rem 1.4rem;cursor:pointer;font-family:'Space Grotesk';font-weight:700;font-size:1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;color:#fff}
+    .faq summary::-webkit-details-marker{display:none}
+    .faq summary::after{content:"";width:12px;height:12px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:transform .2s;flex:0 0 auto}
+    .faq details[open] summary::after{transform:rotate(-135deg)}
+    .faq .answer{padding:0 1.4rem 1.3rem;color:var(--ink-soft);font-size:.95rem;line-height:1.65}
+
+    /* --- Footer --- */
+    footer{background:var(--bg-alt);color:var(--ink-mute);padding:2.5rem 0;font-size:.88rem;border-top:1px solid var(--line)}
+    footer .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:center}
+    footer a{color:var(--ink-soft);transition:color .2s}
+    footer a:hover{color:var(--accent)}
+    footer .links{display:flex;gap:1.6rem;flex-wrap:wrap}
+
+    /* --- Sticky mobile CTA --- */
+    .mobile-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none;transform:translateY(120%);transition:transform .3s ease}
+    .mobile-cta.show{transform:translateY(0)}
+    .mobile-cta .btn{width:100%;padding:1.1em;font-size:1rem;box-shadow:0 18px 40px -8px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.05)}
+    @media(max-width:720px){.mobile-cta{display:block}}
+    @media(max-width:720px){body{padding-bottom:88px}}
+  </style>
+</head>
+<body>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <h1>Hackeie o <span>Sistema Financeiro</span> com Bitcoin</h1>
+      <p class="lead">Aprenda a usar seu BTC para comprar qualquer coisa — sem precisar gastá-lo. A engenharia financeira que os ricos usam, agora acessível para você.</p>
+    </div>
+  </section>
+
+  <!-- ============ VSL ============ -->
+  <div class="vsl-wrap">
+    <div class="vsl" id="vturb-player">
+      <vturb-smartplayer id="vid-68cead402d6fd371c793e045" style="display:block;margin:0 auto;width:100%"></vturb-smartplayer>
+      <script type="text/javascript">
+        (function(){
+          var s=document.createElement("script");
+          s.src="https://scripts.converteai.net/d3a40eee-7a81-440f-a877-026d37a3e977/players/68cead402d6fd371c793e045/v4/player.js";
+          s.async=!0;
+          document.head.appendChild(s);
+        })();
+      </script>
+    </div>
+    <div class="vsl-cta">
+      <a href="https://pay.hotmart.com/F100483088N?checkoutMode=10" class="btn btn-primary btn-lg" target="_blank" rel="noopener">Quero garantir meu acesso</a>
+    </div>
+  </div>
+
+  <!-- ============ FAIXA ÂNCORA ============ -->
+  <section class="strip-dark hero-strip" id="strip-100">
+    <div class="wrap">
+      <div class="pct" data-target="100" aria-label="100 por cento">0</div>
+      <p class="caption">de todas as pessoas que venderam Bitcoin <em>se arrependeram</em> — ou irão se arrepender</p>
+      <p class="sub">Se você ainda acha que vender BTC para cobrir gastos é boa ideia, esta página pode mudar seu patrimônio de lugar.</p>
+    </div>
+  </section>
+
+  <!-- ============ MANHATTAN ============ -->
+  <section>
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <div class="eyebrow">A analogia que muda tudo</div>
+          <h2>Se você tivesse um terreno em Manhattan, você venderia ele para pagar seus gastos?</h2>
+          <p class="lead">Eu aposto que <strong>não</strong>. A menos que você seja burro. Você iria usá-lo como garantia de um empréstimo para não precisar vender.</p>
+          <div class="punch">É exatamente isso que você pode fazer com o seu Bitcoin — só que de forma mais rápida, mais barata e em qualquer lugar do mundo.</div>
+        </div>
+        <div class="img-frame">
+          <img src="assets/manhattan.jpg" alt="Vista aérea de Manhattan em 1900" loading="lazy">
+          <span class="img-caption">Manhattan · 1900</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BITCOIN É MELHOR + 4 PASSOS ============ -->
+  <section style="background:var(--bg-alt)">
+    <div class="wrap">
+      <div class="split reverse" style="margin-bottom:clamp(2rem,4vw,3rem)">
+        <div>
+          <div class="eyebrow">Por que funciona</div>
+          <h2>Bitcoin é melhor que um terreno em Manhattan</h2>
+          <p class="lead">Você pode usar seus Bitcoins como garantia de operações de empréstimo e gastar Real, Dólar ou Euro com dívida barata — sem abrir mão do ativo que mais se valoriza na história.</p>
+        </div>
+        <div class="img-frame" style="aspect-ratio:1/1">
+          <img src="assets/bitcoin-melhor.webp" alt="Bitcoin como colateral" loading="lazy" style="object-fit:contain;padding:1.5rem;background:radial-gradient(circle at center,rgba(249,115,22,.18),transparent 65%)">
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="num">01</div>
+          <h4>Deposite o BTC</h4>
+          <p>Você coloca o Bitcoin como garantia na plataforma.</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h4>Receba em moeda</h4>
+          <p>Pegue 60–80% do valor em dinheiro, na hora.</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h4>Pague juros baixos</h4>
+          <p>Paga apenas juros baixos — se quiser pagar.</p>
+        </div>
+        <div class="step highlight">
+          <div class="num">04</div>
+          <h4>Mantenha seu BTC</h4>
+          <p>Você mantém a propriedade do Bitcoin e pode rolar a dívida sem precisar pagar.</p>
+        </div>
+      </div>
+
+      <div class="callout">A própria valorização do Bitcoin é o que paga a dívida.</div>
+
+      <div style="max-width:780px;margin-top:clamp(3rem,6vw,5rem)">
+        <div class="eyebrow">O ativo perfeito para colateral</div>
+        <h2>Por que o Bitcoin é o melhor colateral do mundo</h2>
+      </div>
+      <div class="grid-4">
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+          <h4>Tendência de alta</h4>
+          <p>Histórico comprovado de valorização desde 2009.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></div>
+          <h4>Máxima segurança</h4>
+          <p>O ativo mais seguro do mundo digital, descentralizado.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <h4>Liquidez imediata</h4>
+          <p>Acesse seu empréstimo em 1 clique, 24/7.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h4>Sem vender</h4>
+          <p>Mantenha seu BTC e continue participando da alta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3 ESTRATÉGIAS ============ -->
+  <section style="background:var(--bg-alt)">
+    <div class="wrap">
+      <div style="max-width:780px">
+        <div class="eyebrow">Os 3 caminhos da liberdade</div>
+        <h2>As 3 Estratégias de Engenharia Financeira</h2>
+        <p class="lead">Escolha a estratégia que combina com o seu momento — ou aplique as três em conjunto para acelerar resultados.</p>
+      </div>
+
+      <div class="strats">
+        <div class="strat">
+          <span class="tag">Estratégia 01</span>
+          <h3>Investimento Pontual</h3>
+          <p>Mantenha exposição ao Bitcoin enquanto investe em outras oportunidades. Cubra custos de vida, investimentos, viagens — qualquer gasto, sem se desfazer dos seus BTCs.</p>
+        </div>
+        <div class="strat">
+          <span class="tag">Estratégia 02</span>
+          <h3>Alavancagem Direta</h3>
+          <p>Multiplique sua exposição ao Bitcoin em até 5×. A forma mais barata e segura de alavancar, com distribuição de risco de custódia.</p>
+        </div>
+        <div class="strat featured">
+          <span class="tag">Estratégia 03 · Definitiva</span>
+          <h3>Vivendo de Empréstimo</h3>
+          <p>A estratégia definitiva: use a valorização do Bitcoin para pagar a dívida e viva 100% de empréstimos que cubram seu custo de vida.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MÓDULOS ============ -->
+  <section>
+    <div class="wrap">
+      <div style="max-width:780px">
+        <div class="eyebrow">Conteúdo do curso</div>
+        <h2>O que você vai aprender</h2>
+        <p class="lead">Material direto ao ponto, sem enrolação. Três aulas principais e uma aula bônus estratégica.</p>
+      </div>
+
+      <div class="modules">
+        <div class="module">
+          <div class="n">01</div>
+          <div>
+            <h4>Aula de Teoria</h4>
+            <p>O funcionamento do empréstimo com Bitcoin: fundamentos, riscos e oportunidades.</p>
+          </div>
+        </div>
+        <div class="module">
+          <div class="n">02</div>
+          <div>
+            <h4>Aula de Estratégias</h4>
+            <p>As 3 estratégias detalhadas com planilhas prontas para você calcular cenários reais.</p>
+          </div>
+        </div>
+        <div class="module">
+          <div class="n">03</div>
+          <div>
+            <h4>Prática nas Plataformas</h4>
+            <p>Passo a passo nas plataformas Bybit, Bitget e AAVE (descentralizada).</p>
+          </div>
+        </div>
+        <div class="module bonus">
+          <div class="n">★</div>
+          <div>
+            <span class="bonus-tag">Bônus exclusivo</span>
+            <h4>Como Desovar os Valores</h4>
+            <p>Entrada e saída segura em Real, Dólar e Euro — com contatos de P2Ps de confiança.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GARANTIA ============ -->
+  <section class="guarantee">
+    <div class="wrap">
+      <img src="assets/garantia.png" alt="Garantia de 7 dias" class="guarantee-badge-img" loading="lazy">
+      <h2>Assista o material e coloque em prática</h2>
+      <p>Se você não gostar, peça reembolso nos primeiros 7 dias. Simples assim. Pela plataforma o reembolso é automático — aprovado sem perguntas e sem encheção de saco. Duvido que você não seja transformado depois de aprender empréstimo com Bitcoin de colateral.</p>
+    </div>
+  </section>
+
+  <!-- ============ MOTIVACIONAL + PRICING (integrados) ============ -->
+  <section class="motiv" id="checkout">
+    <div class="wrap">
+      <h2>Seja Rico, <span>Seja Livre</span></h2>
+      <p>Quem sabe como funciona a engenharia financeira, usa isso ao seu favor para melhorar a vida. Se você não quiser, você perde muito mais do que eu.</p>
+
+      <div class="pricing-card" style="margin-top:clamp(2.5rem,5vw,4rem)">
+        <div class="pricing-ribbon">Melhor oferta</div>
+        <img src="assets/pagamento.png" alt="Selo de pagamento seguro" class="price-payment-img" loading="lazy">
+        <div class="price-row">
+          <div class="price-old">De R$ 497,00 por</div>
+          <div class="price-now">R$ <span>149,90</span></div>
+          <div class="price-note">à vista · ou parcelado no cartão</div>
+        </div>
+        <ul class="price-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Aula de Teoria completa</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> As 3 Estratégias com planilhas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Prática nas 3 plataformas (Bybit, Bitget, AAVE)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Bônus: entrada e saída em Real/Dólar/Euro</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Suporte no WhatsApp</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 7 dias de garantia incondicional</li>
+        </ul>
+        <a href="https://pay.hotmart.com/F100483088N?checkoutMode=10" class="btn btn-primary btn-lg" target="_blank" rel="noopener">Comprar com desconto</a>
+        <div class="secure">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Pagamento 100% seguro via Hotmart
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section>
+    <div class="wrap">
+      <div style="max-width:780px;margin:0 auto;text-align:center">
+        <div class="eyebrow" style="justify-content:center">Perguntas frequentes</div>
+        <h2>Tira suas dúvidas antes de entrar</h2>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>A partir de que valor posso fazer um empréstimo com Bitcoin?</summary>
+          <div class="answer">A partir de 20 dólares em Bitcoin na Bybit. Na AAVE não há valor mínimo. O máximo é de 19 milhões de dólares na Bybit e 3 bilhões de dólares na AAVE.</div>
+        </details>
+        <details>
+          <summary>Mas se eu precisar transformar em reais?</summary>
+          <div class="answer">Na aula bônus eu passo os contatos de P2Ps da minha confiança que fazem a entrada de Real/Dólar/Euro para Bitcoin e o retorno de cripto para moedas como Real, Dólar ou Euro.</div>
+        </details>
+        <details>
+          <summary>Preciso saber de autocustódia antes de aprender empréstimo?</summary>
+          <div class="answer">Não! Mas indico fortemente que você já saiba o básico de autocustódia antes de avançar nas estratégias mais agressivas.</div>
+        </details>
+        <details>
+          <summary>Em quanto tempo consigo aprender tudo e colocar em prática?</summary>
+          <div class="answer">Em 3 horas assistindo e executando — 2 horas de aula e 1 hora de prática. Não tem erro. Comece pequeno, mas comece.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AUTOR ============ -->
+  <section class="author">
+    <div class="wrap">
+      <div class="author-inner">
+        <div class="author-photo">
+          <img src="assets/autor.png" alt="Elídio Segundo" loading="lazy">
+        </div>
+        <div>
+          <div class="eyebrow">Quem te ensina</div>
+          <h2>Opa, Elídio Segundo aqui</h2>
+          <p>Sou empresário, casado, pai de três filhos e especialista em Bitcoin e autocustódia. Criei este curso como a solução final que todo mundo que tem Bitcoin precisa aprender.</p>
+          <p>Existe muito material solto no YouTube ensinando isso, mas nenhum condensado com as partes importantes — para você não perder tempo. Eu vivo de empréstimo com Bitcoin de colateral para cobrir todos os custos da minha vida. Já ensinei isso em consultorias para público de alta renda. Agora está disponível por um preço ridiculamente baixo, para qualquer pessoa.</p>
+          <blockquote>
+            Sem vontade de ser chato: se você não quiser, quem mais perde é você. Os resultados dos alunos falam por si só. Aprender autocustódia é a coisa mais importante que você pode aprender comigo — isto aqui é o passo seguinte. A salvação é individual. Quem não sabe é como quem não vê.
+          </blockquote>
+          <div class="sig">— Elídio Segundo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="wrap foot">
+      <div class="brand" style="color:#fff">
+        <div class="brand-dot">₿</div>
+        <span>Empréstimo com Bitcoin</span>
+      </div>
+      <div class="links">
+        <a href="#">Política de Privacidade</a>
+        <a href="#">Contato</a>
+      </div>
+      <div>© <span id="yr"></span> Elídio Segundo · Todos os direitos reservados</div>
+    </div>
+  </footer>
+
+  <!-- Sticky mobile CTA -->
+  <div class="mobile-cta" id="mcta">
+    <a href="https://pay.hotmart.com/F100483088N?checkoutMode=10" class="btn btn-primary" target="_blank" rel="noopener">Quero acesso — R$ 149,90</a>
+  </div>
+
+  <script>
+    // Year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Sticky mobile CTA — aparece após 60% do scroll
+    (function(){
+      var el = document.getElementById('mcta');
+      if(!el) return;
+      var shown = false;
+      function check(){
+        var h = document.documentElement;
+        var p = (h.scrollTop) / (h.scrollHeight - h.clientHeight);
+        var want = p > 0.18 && p < 0.95;
+        if(want !== shown){ shown = want; el.classList.toggle('show', shown); }
+      }
+      window.addEventListener('scroll', check, {passive:true});
+      window.addEventListener('resize', check);
+      check();
+    })();
+
+    // Contagem animada 0 -> 100 + fade-in na faixa de ênfase
+    (function(){
+      var strip = document.getElementById('strip-100');
+      if(!strip) return;
+      var pct = strip.querySelector('.pct');
+      var target = parseInt(pct.getAttribute('data-target'), 10) || 100;
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function animate(){
+        if(reduced){ pct.textContent = target; return; }
+        var start = performance.now();
+        var duration = 1600;
+        function tick(now){
+          var t = Math.min(1, (now - start) / duration);
+          var eased = 1 - Math.pow(1 - t, 3);
+          pct.textContent = Math.round(eased * target);
+          if(t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      if('IntersectionObserver' in window){
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(e){
+            if(e.isIntersecting){
+              strip.classList.add('in');
+              animate();
+              io.disconnect();
+            }
+          });
+        }, {threshold: .35});
+        io.observe(strip);
+      } else {
+        strip.classList.add('in');
+        animate();
+      }
+    })();
+  </script>
+</body>
+</html>
